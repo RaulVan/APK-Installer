@@ -1,0 +1,5 @@
+# APK test files
+*.apk
+
+# macOS
+.DS_Store
