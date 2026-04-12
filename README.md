@@ -1,12 +1,12 @@
 # APK Installer
 
-macOS 右键一键安装 APK 到 Android 手机，支持多设备选择。
+macOS 右键一键安装 APK 到 Android 手机，核心安装逻辑只使用 `install_apk.sh`。
 
 ## 功能
 
-- 右键 APK → 打开方式 → 一键安装
+- 右键 APK → 快速操作 → 一键安装
 - 多设备自动弹出选择（显示设备型号）
-- 支持拖放、双击、命令行
+- 支持命令行直接执行脚本
 
 ## 安装
 
@@ -16,9 +16,13 @@ macOS 右键一键安装 APK 到 Android 手机，支持多设备选择。
 
 ## 使用
 
-右键 `.apk` 文件 → 「打开方式」→「APK Installer」
+右键 `.apk` 文件 → 「快速操作」→ 「安装 APK 到 Android 设备」
 
-**设为默认**（可选）：右键 APK →「显示简介」→「打开方式」选「APK Installer」→「全部更改」
+命令行：
+
+```bash
+./install_apk.sh /path/to/app.apk
+```
 
 ## 前置要求
 
@@ -43,10 +47,10 @@ brew install android-platform-tools
 | 未检测到设备 | 检查 USB 线是否支持数据传输；重新授权调试 |
 | 未找到 ADB | 运行 `adb version` 检查安装 |
 | 安装失败 | 检查 APK 完整性；确认存储空间；尝试先卸载旧版本 |
-| 应用被阻止 | 「系统设置」→「隐私与安全性」→「仍要打开」|
+| 右键菜单没出现 | 重新打开 Finder；或注销后重新登录 |
 
 ## 卸载
 
 ```bash
-rm -rf /Applications/APKInstaller.app
+./uninstall.sh
 ```
